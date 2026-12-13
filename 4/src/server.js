@@ -7,7 +7,17 @@ export default () => {
   const companies = getCompanies();
 
   // BEGIN (write your solution here)
+  app.get('/companies/:id', (req, res) => {
+    const { id } = req.params;
+    const company = companies.find((item) => item.id === id);
 
+    if (!company) {
+      res.code(404).send('Company not found');
+      return;
+    }
+
+    res.send(company);
+  });
   // END
 
   return app;

@@ -20,7 +20,39 @@ export default async () => {
   });
 
   // BEGIN (write your solution here)
+  const schema = yup.object({
+    title: yup
+      .string()
+      .min(2, "Название не должно быть короче двух символов")
+      .test(
+        "unique-title",
+        "Статья с таким названием уже существует",
+        (value) => !articles.some((article) => article.title === value)
+      ),
+    text: yup
+      .string()
+      .min(10, "Статья должна быть не короче 10 символов"),
+  });
 
+  app.get("/articles/new", (req, res) => {
+    res.view("src/views/articles/new", { title: "", text: "", errors: [] });
+  });
+
+  app.post("/articles", async (req, res) => {
+    const { title = "", text = "" } = req.body;
+
+    try {
+      await schema.validate({ title, text }, { abortEarly: false });
+      articles.push({ id: generateId(), title, text });
+      return res.redirect("/articles");
+    } catch (err) {
+      return res.status(422).view("src/views/articles/new", {
+        title,
+        text,
+        errors: err.errors,
+      });
+    }
+  });
   // END
 
   app.get("/articles/:id", (req, res) => {

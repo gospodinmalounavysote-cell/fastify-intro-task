@@ -27,7 +27,20 @@ export default async () => {
   });
 
   // BEGIN (write your solution here)
+  app.get("/users/new", (req, res) => res.view("src/views/users/new"));
 
+  app.post("/users", (req, res) => {
+    const { username, email, password } = req.body;
+    const user = {
+      id: generateId(),
+      username: username.trim(),
+      email: email.trim().toLowerCase(),
+      password: crypto(password),
+    };
+
+    users.push(user);
+    return res.redirect("/users");
+  });
   // END
 
   app.get("/users/:id", (req, res) => {

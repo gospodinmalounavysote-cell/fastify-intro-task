@@ -1,0 +1,7 @@
+extends ../layout/page.pug
+
+block content
+  h1= user.username
+  p Email: #{user.email}
+  p ID: #{user.id}
+  a(href="/users") Назад к списку

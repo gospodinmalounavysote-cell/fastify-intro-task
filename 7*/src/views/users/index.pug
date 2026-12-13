@@ -1,0 +1,18 @@
+extends ../layout/page.pug
+
+block content
+  form(action="/users" method="get")
+    input(type="search" name="term" value=term)
+    input(type="submit" value="Search")
+  if users.length > 0
+    table
+      thead
+        tr
+          th Username
+          th Email
+      tbody
+        each user in users
+          tr
+            td
+              a(href=`/users/${user.id}`)= user.username
+            td= user.email

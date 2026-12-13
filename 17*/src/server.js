@@ -24,7 +24,10 @@ export default async () => {
   await app.register(flash);
 
   // BEGIN (write your solution here)
-
+  app.decorateReply("render", function render(template, data = {}) {
+    const flash = this.flash();
+    return this.view(template, { ...data, flash });
+  });
   // END
 
   app.get("/", (req, res) => {

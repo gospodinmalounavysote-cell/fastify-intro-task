@@ -15,7 +15,7 @@ export default (app) => {
 
     if (term) {
       currentUsers = users.filter((user) =>
-        user.username.toLowerCase().includes(term.toLowerCase())
+        user.userName.toLowerCase().includes(term.toLowerCase())
       );
     }
     res.view("src/views/users/index", { users: currentUsers });
@@ -31,7 +31,7 @@ export default (app) => {
     users.push(user);
 
     // BEGIN (write your solution here)
-
+    res.redirect(app.reverse("user", { id: user.id }));
     // END
   });
 

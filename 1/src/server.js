@@ -1,9 +1,11 @@
-import fastify from "fastify";
+import fastify from 'fastify';
 
 export default () => {
   const app = fastify();
-  // BEGIN (write your solution here)
 
-  // END
+  app.get('/', (req, res) => {
+    res.send('Welcome to Fastify!');
+  });
+
   return app;
 };

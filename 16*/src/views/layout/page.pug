@@ -1,0 +1,17 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    title Fastify App
+  body
+    header
+      nav
+        a(href="/") Главная
+        |  | 
+        a(href="/posts") Посты
+    if flash
+      each messages, type in flash
+        each message in messages
+          div(class=`alert alert-${type}`)= message
+    main
+      block content

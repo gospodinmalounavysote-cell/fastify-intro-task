@@ -16,6 +16,30 @@ export default (app) => {
   });
 
   // BEGIN (write your solution here)
+  app.get("/posts", (req, res) => {
+    const flash = res.flash();
+    res.view("src/views/posts/index", { posts, flash });
+  });
 
+  app.post("/posts", (req, res) => {
+    const { title = "", body = "" } = req.body;
+
+    if (title.trim().length < 2) {
+      req.flash("warning", "Ошибка создания поста!");
+      const flash = res.flash();
+      res.view("src/views/posts/new", { post: { title, body }, flash });
+      return;
+    }
+
+    const post = {
+      id: generateId(),
+      title,
+      body,
+    };
+
+    posts.push(post);
+    req.flash("info", "Пост был успешно создан!");
+    res.redirect("/posts");
+  });
   // END
 };

@@ -3,8 +3,11 @@ import _ from "lodash";
 export default (app) => {
   const posts = [];
 
-  // для этого упражнения этого достаточно, но в реальных упражнениях так делать не надо:
   const generateId = () => (posts.length + 1).toString();
+
+  app.get("/posts/new", (req, res) => {
+    res.view("src/views/posts/new", { post: {} });
+  });
 
   app.get("/posts/:id", (req, res) => {
     const post = posts.find(({ id }) => id === req.params.id);
@@ -47,6 +50,46 @@ export default (app) => {
   });
 
   // BEGIN (write your solution here)
+  app.get("/posts/:id/edit", (req, res) => {
+    const post = posts.find(({ id }) => id === req.params.id);
 
+    if (!post) {
+      res.status(404).send("Post not found");
+      return;
+    }
+
+    res.view("src/views/posts/edit", { post, errors: [] });
+  });
+
+  app.post("/posts/:id", (req, res) => {
+    const post = posts.find(({ id }) => id === req.params.id);
+
+    if (!post) {
+      res.status(404).send("Post not found");
+      return;
+    }
+
+    const { title = "", body = "" } = req.body;
+    const errors = [];
+
+    if (title.trim().length < 2) {
+      errors.push("Название не должно быть короче двух символов");
+    }
+    if (body.trim().length === 0) {
+      errors.push("Текст не должен быть пустым");
+    }
+
+    if (errors.length > 0) {
+      res.status(422).view("src/views/posts/edit", {
+        post: { ...post, title, body },
+        errors,
+      });
+      return;
+    }
+
+    post.title = title;
+    post.body = body;
+    res.redirect("/posts");
+  });
   // END
 };
